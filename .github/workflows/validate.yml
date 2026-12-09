@@ -1,0 +1,24 @@
+name: Validate cask
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  readall:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Run the same checks `brew tap` runs, so a cask that would make
+      # tapping fail (on any OS/arch Homebrew simulates) fails here first.
+      # Homebrew skips validating untrusted taps, so trust it first.
+      - name: Tap and trust this checkout
+        run: |
+          brew tap certak-com/kafkio "$GITHUB_WORKSPACE"
+          brew trust certak-com/kafkio
+
+      - name: Validate cask on all OS/arch combinations
+        run: brew readall --os=all --arch=all certak-com/kafkio

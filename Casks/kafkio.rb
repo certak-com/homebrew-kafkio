@@ -15,6 +15,8 @@ cask "kafkio" do
   desc "The Fast, Easy Apache Kafka GUI for Engineers and Administrators"
   homepage homepage_url
 
+  depends_on :macos
+
   app "KafkIO.app"
 
   caveats do
