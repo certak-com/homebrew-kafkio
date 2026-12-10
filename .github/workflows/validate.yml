@@ -1,9 +1,8 @@
 name: Validate cask
 
+# Manual only: run it from the Actions tab ("Run workflow"), picking the
+# branch to check, e.g. a version-bump PR's branch before merging it.
 on:
-  pull_request:
-  push:
-    branches: [main, master]
   workflow_dispatch:
 
 jobs:
